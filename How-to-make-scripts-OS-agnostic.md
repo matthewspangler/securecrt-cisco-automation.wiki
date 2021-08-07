@@ -10,7 +10,7 @@ Start by using the DiscoverOS class to automatically determine what Cisco OS Sec
 net_os = cisco.discover.DiscoverOS(crt).get_os_class_instance()
 ```
 
-Now net_os is an instance of a class corresponding to the current Cisco OS, like ```cisco.XE()``` or ```cisco.NXOS()```.
+Now ```net_os``` is an instance of a class corresponding to the current Cisco OS, like ```cisco.XE()``` or ```cisco.NXOS()```.
 
 Each class contains a method for displaying the interface summary. Run the following method, and it will send the correct command:
 
