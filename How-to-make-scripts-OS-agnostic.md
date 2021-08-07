@@ -12,7 +12,7 @@ net_os = cisco.discover.DiscoverOS(crt).get_os_class_instance()
 
 Now net_os is an instance of a class corresponding to the current Cisco OS, like ```cisco.XE()``` or ```cisco.NXOS()```.
 
-Each class contains the method for displaying the interface summary. Run that method, and it will send the correct command.
+Each class contains a method for displaying the interface summary. Run the following method, and it will send the correct command:
 
 ```
 interface_brief_summary = net_os.show_intf_brief()
