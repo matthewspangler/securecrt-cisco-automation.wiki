@@ -8,7 +8,7 @@ from ciscoconfparse import CiscoConfParse
 sh_run_output = net_os.send_receive("sh run | b interface")
 parse = CiscoConfParse(sh_run_output)
 # Return a list of all active interfaces (i.e. not shutdown)
-active_intfs = parse.find_objects_wo_child(r"^interf", r"shutdown")
+active_interfaces = parse.find_objects_wo_child(r"^interf", r"shutdown")
 ```
 
 This library contains some useful functions for parsing Cisco output, such as ```cisco.parsing.get_long_intf()```.
