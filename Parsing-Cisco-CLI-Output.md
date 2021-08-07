@@ -1,4 +1,4 @@
-This library contains some useful functions for parsing Cisco output, such as ```cisco.parsing.get_long_intf()```.
+```cisco.parsing``` contains some useful functions for parsing Cisco output, such as ```get_long_intf()```.
 This function allows you to convert interface abbreviation to the full interface name. Such as converting ```Gi1/1``` to ```GigabitEthernet1/1```.
 
 Example:
