@@ -2,7 +2,7 @@
 
 ***
 
-* send_receive(command, skip_exceptions=None, timeout=None)
+* ```send_receive(command, skip_exceptions=None, timeout=None)```
 
 This function sends a command to the current tab in SecureCRT, waits for CLI output, and then returns the output as a list, with each new line delimiting a new element in the list. This function automatically sends a return character, '\r'.
 
@@ -22,7 +22,7 @@ sh_run_output = xe_class_instance.send_receive("sh run | b interface")
 
 ***
 
-* send(command, wait_for=None, timeout=None)
+* ```send(command, wait_for=None, timeout=None)```
 
 Use this function when you need to send a command to IOS but there is no CLI output, or you don't need to return the output. Some Cisco commands like ```#no shut``` don't give any output.
 
@@ -43,7 +43,7 @@ xe_class_instance.send("no shut \r", "#", 10)
 
 ***
 
-* send_wait_for_strings(command, wait_for_strings, timeout=None)
+* ```send_wait_for_strings(command, wait_for_strings, timeout=None)```
 
 The same as send() but you can wait for multiple strings instead of just one.
 
