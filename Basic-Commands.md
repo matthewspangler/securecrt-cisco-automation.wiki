@@ -18,7 +18,7 @@
 > Example:
 > ```
 > sh_run_output = xe_class_instance.send_receive("sh run | b interface")
-```
+> ```
 
 ***
 
