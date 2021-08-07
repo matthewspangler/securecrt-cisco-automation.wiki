@@ -1,7 +1,5 @@
 ## Sending commands to Cisco devices:
 
-***
-
 * ```send_receive(command, skip_exceptions=None, timeout=None)```
 
 This function sends a command to the current tab in SecureCRT, waits for CLI output, and then returns the output as a list, with each new line delimiting a new element in the list. This function automatically sends a return character, '\r'.
