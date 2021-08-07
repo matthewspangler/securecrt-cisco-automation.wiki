@@ -1,6 +1,6 @@
 For parsing Cisco configurations, I recommend using another project, [CiscoConfParse](https://github.com/mpenning/ciscoconfparse).
 
-Here's an example of how you could use it with this library:
+Here's an example of how you could use it in an automation script:
 
 ```
 from ciscoconfparse import CiscoConfParse
