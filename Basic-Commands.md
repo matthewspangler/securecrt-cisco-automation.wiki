@@ -11,7 +11,7 @@
 > Parameters:
 > ```
 > - command - the command to send
-> - skip_exceptions - set to true if you want exceptions raised when a problem is encountered. SecureCRT displays the error in a Dialog.Messagebox and cancels the script, preventing it from finishing.
+> - skip_exceptions - if true, displays exception messages during errors. Cancels the script.
 > - timeout - the time in seconds to wait for command output
 > ```
 
