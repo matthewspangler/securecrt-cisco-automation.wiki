@@ -47,6 +47,11 @@ xe_class_instance.send("no shut \r", "#", 10)
 
 The same as send() but you can wait for multiple strings instead of just one.
 
+Example:
+```
+wait_fors = ["!!!", "..."]
+nxos_class_instance.send_wait_for_strings("ping 192.168.1.1 \r", wait_fors, 30):
+```
 
 ***
 
