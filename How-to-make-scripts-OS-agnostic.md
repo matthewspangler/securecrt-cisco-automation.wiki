@@ -4,7 +4,7 @@ The command to do this differs between different Cisco operating systems. For ex
 
 However, you can write a script that will print out the brief summary no matter the OS. 
 
-Start by using the DiscoverOS class to automatically determine what Cisco OS SecureCRT is connected to in the current tab.
+Start by using the DiscoverOS class to automatically determine which Cisco OS the current tab is connected to.
 
 ```
 net_os = cisco.discover.DiscoverOS(crt).get_os_class_instance()
