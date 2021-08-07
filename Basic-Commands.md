@@ -1,7 +1,7 @@
 ## Sending commands to Cisco devices:
-```
-send_receive(command, skip_exceptions=None, timeout=None)
-```
+
+### send_receive(command, skip_exceptions=None, timeout=None)
+
 This function sends a command to the current tab in SecureCRT, waits for CLI output, and then returns the output as a list, with each new line delimiting a new element in the list. This function automatically sends a return character, '\r'.
 
 This function distinguishes input from output by waiting for a prompt, such as ```Router>``` or ```Switch(config)#```. This function will not finish running until it sees a prompt. Some commands like ```#reload``` and ```#copy running-config startup-config``` will ask you a question before/instead of giving you a prompt. If you use send_receive() on commands like these, it will hang because it will still be waiting for a prompt. For these, use send() instead.
@@ -19,9 +19,9 @@ sh_run_output = xe_class_instance.send_receive("sh run | b interface")
 ```
 
 ***
-```
-send(command, wait_for=None, timeout=None)
-```
+
+### send(command, wait_for=None, timeout=None)
+
 Use this function when you need to send a command to IOS but there is no CLI output, or you don't need to return the output. Some Cisco commands like ```#no shut``` don't give any output.
 
 This function is also useful when the command output will be anything other than the prompt. The prompt might be something like: ```Router>``` or ```Switch(config)#```. Some commands like ```#reload``` and ```#copy running-config startup-config``` will ask you a question before/instead of giving you a prompt. If you use send_receive() on commands like these, it will hang because it cannot find a prompt.
@@ -41,13 +41,14 @@ xe_class_instance.send("no shut \r", "#", 10)
 
 
 ***
-```
-send_wait_for_strings(command, wait_for_strings, timeout=None)
-```
+
+### send_wait_for_strings(command, wait_for_strings, timeout=None)
+
 The same as send() but you can wait for multiple strings instead of just one.
 
 
 ***
+
 ## Switching between modes:
 
 Please use functions included in this library when switching between modes like "configure terminal" and "privileged exec". If you don't, scripts will hang because the prompt changes, and the scripts need to know what the prompt is to seperate input from output.
