@@ -4,17 +4,18 @@ The command to do this differs between different Cisco operating systems. For ex
 
 However, you can write a script that will print out the brief summary no matter the OS. 
 
-Start by using the DiscoverOS class to automatically determine which Cisco OS the current tab is connected to.
+Start by using the ```set_runner()``` method. This method detects the OS in the current tab, and creates and instance of the corresponding runner class.
 
 ```
-net_os = cisco.discover.DiscoverOS(crt).get_os_class_instance()
+scrt = CrtSession(crt)
+scrt.active_session.set_runner()
 ```
 
-Now ```net_os``` is an instance of a class corresponding to the current Cisco OS, like ```cisco.XE()``` or ```cisco.NXOS()```.
+Now ```scrt.active_session.runner``` is an instance of a class corresponding to the current Cisco OS, like ```runner.cisco.XE()``` or ```runner.cisco.NXOS()```.
 
 Each class contains a method for displaying the interface summary. Run the following method, and it will send the correct command:
 
 ```
-interface_brief_summary = net_os.show_intf_brief()
+interface_brief_summary = scrt.active_session.runner.show_intf_brief()
 ```
 
