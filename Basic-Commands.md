@@ -15,7 +15,7 @@ Parameters:
 
 Example:
 ```
-sh_run_output = xe_class_instance.send_receive("sh run | b interface")
+sh_run_output = xe_runner_instance.send_receive("sh run | b interface")
 ```
 
 ***
@@ -35,7 +35,7 @@ Parameters:
 
 Example:
 ```
-xe_class_instance.send("no shut \r", "#", 10)
+xe_runner_instance.send("no shut \r", "#", 10)
 ```
 
 
@@ -48,7 +48,7 @@ The same as ```send()``` but you can wait for multiple strings instead of just o
 Example:
 ```
 wait_fors = ["!!!", "..."]
-nxos_class_instance.send_wait_for_strings("ping 192.168.1.1 \r", wait_fors, 30):
+nxos_runner_instance.send_wait_for_strings("ping 192.168.1.1 \r", wait_fors, 30):
 ```
 
 ***
@@ -59,10 +59,10 @@ Please use functions included in this library when switching between modes like 
 
 Examples:
 ```
-nxos_class_instance.user_exec()
-nxos_class_instance.priv_exec()
-nxos_class_instance.global_config()
-nxos_class_instance.goto_intf_config("Gi1/1")
+nxos_runner_instance.user_exec()
+nxos_runner_instance.priv_exec()
+nxos_runner_instance.global_config()
+nxos_runner_instance.goto_intf_config("Gi1/1")
 ```
 
 ## Other useful functions:
