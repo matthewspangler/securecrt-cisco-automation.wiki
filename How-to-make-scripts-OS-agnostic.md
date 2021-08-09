@@ -13,7 +13,7 @@ scrt.active_session.set_runner()
 
 Now ```scrt.active_session.runner``` is an instance of a class corresponding to the current Cisco OS, like ```runner.cisco.XE()``` or ```runner.cisco.NXOS()```.
 
-Each class contains a method for displaying the interface summary. Run the following method, and it will send the correct command:
+Each runner.cisco class contains a method for displaying the interface summary. Run the following method, and it will send the correct command:
 
 ```
 interface_brief_summary = scrt.active_session.runner.show_intf_brief()
