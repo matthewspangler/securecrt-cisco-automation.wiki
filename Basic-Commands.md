@@ -1,6 +1,6 @@
 ## Sending commands to Cisco devices:
 
-* ```send_receive(command, skip_exceptions=None, timeout=None)```
+* ```get_command_output(command)```
 
 This function sends a command to the current tab in SecureCRT, waits for CLI output, and then returns the output as a list, with each new line delimiting a new element in the list. This function automatically sends a return character, '\r'.
 
@@ -20,9 +20,11 @@ sh_run_output = xe_runner_instance.send_receive("sh run | b interface")
 
 ***
 
-* ```send(command, wait_for=None, timeout=None)```
+* ```send(command)```
 
 Use this function when you need to send a command to IOS but there is no CLI output, or you don't need to return the output. Some Cisco commands like ```#no shut``` don't give any output.
+
+Note: this command does not work for sending masked text, such as for passwords. Use ```crt.Screen.Send()``` instead.
 
 This function is also useful when the command output will be anything other than the prompt. The prompt might be something like: ```Router>``` or ```Switch(config)#```. Some commands like ```#reload``` and ```#copy running-config startup-config``` will ask you a question before/instead of giving you a prompt. If you use ```send_receive()``` on commands like these, it will hang because it cannot find a prompt.
 
@@ -35,20 +37,20 @@ Parameters:
 
 Example:
 ```
-xe_runner_instance.send("no shut \r", "#", 10)
+xe_runner_instance.send("no shut \r", "#")
 ```
 
 
 ***
 
-* ```send_wait_for_strings(command, wait_for_strings, timeout=None)```
+* ```send_wait_for_strings(command, wait_for_strings)```
 
 The same as ```send()``` but you can wait for multiple strings instead of just one.
 
 Example:
 ```
 wait_fors = ["!!!", "..."]
-nxos_runner_instance.send_wait_for_strings("ping 192.168.1.1 \r", wait_fors, 30):
+nxos_runner_instance.send_wait_for_strings("ping 192.168.1.1 \r", wait_fors):
 ```
 
 ***
@@ -81,6 +83,6 @@ get_intf_names()
 get_mgmt_vrf()
 - return the vrf name for the management interface
 
-command_output_to_file()
+write_output_to_file(command, file):
 - save the output of a command to a file, uses send_receive()
 ```
