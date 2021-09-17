@@ -4,11 +4,12 @@ The command to do this differs between different Cisco operating systems. For ex
 
 However, you can write a script that will print out the brief summary no matter the OS. 
 
-Start by using the ```set_runner()``` method. This method detects the OS in the current tab, and creates and instance of the corresponding runner class.
+Start by using the ```start_cisco_session()``` method. This method detects the OS in the current tab, and creates and instance of the corresponding runner class.
 
 ```
 scrt = CrtSession(crt)
-scrt.active_session.set_runner()
+scrt.active_session.start_cisco_session()
+runner = scrt.active_session.runner
 ```
 
 Now ```scrt.active_session.runner``` is an instance of a class corresponding to the current Cisco OS, like ```runner.cisco.XE()``` or ```runner.cisco.NXOS()```.
